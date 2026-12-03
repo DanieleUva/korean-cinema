@@ -1,0 +1,320 @@
+:root {
+    --ink: #15110E;
+    --ink-soft: #211A16;
+    --paper: #EFE7D8;
+    --paper-dim: #A89A87;
+    --rust: #C24F3F;
+    --brass: #C79A56;
+    --hairline: rgba(239, 231, 216, 0.14);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'Work Sans', sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+    font-family: 'Fraunces', serif;
+    margin: 0;
+    font-weight: 500;
+}
+
+a {
+    color: var(--rust);
+}
+
+a:focus-visible,
+summary:focus-visible {
+    outline: 2px solid var(--brass);
+    outline-offset: 3px;
+}
+
+/* ===== HERO ===== */
+
+.hero {
+    position: relative;
+    min-height: 78vh;
+    display: flex;
+    align-items: flex-end;
+    background-image:
+        linear-gradient(to top, var(--ink) 5%, rgba(21, 17, 14, .55) 55%, rgba(21, 17, 14, .3) 100%),
+        var(--hero-image);
+    background-size: cover;
+    background-position: center 22%;
+    padding: clamp(2rem, 6vw, 4.5rem) clamp(1.25rem, 4vw, 3rem);
+    animation: hero-in 900ms ease-out both;
+}
+
+@keyframes hero-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hero__inner {
+    max-width: 620px;
+}
+
+.hero__title {
+    font-size: clamp(2.75rem, 7vw, 5rem);
+    line-height: 1;
+}
+
+.hero__subtitle {
+    margin-top: 1.25rem;
+    font-size: clamp(1rem, 1.6vw, 1.15rem);
+    color: var(--paper-dim);
+    max-width: 46ch;
+}
+
+/* ===== SEZIONI REGISTI ===== */
+
+.director-section {
+    padding: clamp(3rem, 8vw, 6rem) clamp(1.25rem, 4vw, 3rem);
+    border-top: 1px solid var(--hairline);
+}
+
+.director-section__intro {
+    max-width: 60ch;
+    margin-bottom: 2rem;
+}
+
+.director-section__intro h2 {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    margin-bottom: 0.75rem;
+}
+
+.director-section__intro p {
+    color: var(--paper-dim);
+    font-size: 1.05rem;
+}
+
+.film-strip {
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 0.75rem;
+}
+
+.film-strip::-webkit-scrollbar {
+    height: 6px;
+}
+
+.film-strip::-webkit-scrollbar-thumb {
+    background: var(--hairline);
+}
+
+/* ===== GRIGLIA ALTRI REGISTI ===== */
+
+.collection-section {
+    padding: clamp(3rem, 8vw, 6rem) clamp(1.25rem, 4vw, 3rem);
+    border-top: 1px solid var(--hairline);
+}
+
+.collection-section h2 {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    margin-bottom: 2rem;
+}
+
+.film-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 1.75rem 1.25rem;
+}
+
+/* ===== CARD FILM ===== */
+
+.film-card {
+    flex: 0 0 auto;
+}
+
+.film-strip .film-card {
+    width: clamp(190px, 24vw, 260px);
+    scroll-snap-align: start;
+}
+
+.film-card__poster {
+    position: relative;
+    aspect-ratio: 2 / 3;
+    border: 1px solid var(--hairline);
+    overflow: hidden;
+    background: var(--ink-soft);
+}
+
+.film-card__poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.film-card__poster-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 1rem;
+    text-align: center;
+    font-family: 'Fraunces', serif;
+    color: var(--paper-dim);
+}
+
+.film-card__rating {
+    position: absolute;
+    top: 0.6rem;
+    right: 0.6rem;
+    background: var(--ink);
+    color: var(--brass);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.2rem 0.5rem;
+    border: 1px solid var(--hairline);
+}
+
+.film-card__body {
+    padding-top: 0.85rem;
+}
+
+.film-card__title {
+    font-size: 1.05rem;
+    line-height: 1.3;
+}
+
+.film-card__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    margin: 0.4rem 0 0;
+    font-size: 0.85rem;
+    color: var(--paper-dim);
+}
+
+.film-card__overview {
+    margin-top: 0.6rem;
+}
+
+.film-card__overview summary {
+    cursor: pointer;
+    color: var(--rust);
+    font-size: 0.85rem;
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.film-card__overview summary::-webkit-details-marker {
+    display: none;
+}
+
+.film-card__overview summary::before {
+    content: '+';
+}
+
+.film-card__overview[open] summary::before {
+    content: '\2013';
+}
+
+.film-card__overview p {
+    margin: 0.5rem 0 0;
+    font-size: 0.88rem;
+    color: var(--paper-dim);
+}
+
+/* ===== FOOTER ===== */
+
+.site-footer {
+    border-top: 1px solid var(--hairline);
+    padding: 2rem clamp(1.25rem, 4vw, 3rem) 3rem;
+    color: var(--paper-dim);
+    font-size: 0.85rem;
+}
+
+.site-footer a {
+    color: var(--paper-dim);
+    text-decoration: underline;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 640px) {
+    .hero {
+        min-height: 60vh;
+    }
+}
+
+
+
+
+
+/* --- Navbar Sticky Glassmorphism --- */
+html {
+  scroll-behavior: smooth;
+}
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: rgba(18, 18, 18, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 1rem 2rem;
+}
+
+.navbar__inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar__logo {
+  font-family: 'Fraunces', serif;
+  font-size: 1.15rem;
+  letter-spacing: 0.1em;
+  color: #ffffff;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+}
+
+.navbar__logo:hover {
+  color: #e50914;
+}
+
+.navbar__links {
+  display: flex;
+  gap: 2rem;
+}
+
+.navbar__links a {
+  color: #a3a3a3;
+  text-decoration: none;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+}
+
+.navbar__links a:hover {
+  color: #ffffff;
+}
